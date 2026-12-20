@@ -436,7 +436,8 @@ const floatingGroundParts = world.children.slice(0, 4); // shadow, grass cap, so
 /* ============================== BACK WALL ================================= */
 const MOON_GATE = { x: -2.94, y: 1.06, r: .76 };
 function buildBackWall() {
-  const wallW = 15.0, wallH = 2.03, x0 = -1.8;
+  // The wall stops east of 观澜轩. It used to run straight through the little琴房.
+  const wallW = 12.7, wallH = 2.03, x0 = -.65;
   const s = new THREE.Shape();
   s.moveTo(-wallW / 2, 0); s.lineTo(wallW / 2, 0); s.lineTo(wallW / 2, wallH); s.lineTo(-wallW / 2, wallH); s.closePath();
   const hole = new THREE.Path();
@@ -467,6 +468,14 @@ function buildBackWall() {
   for (let i = 0; i < 20; i++) {
     const m = new THREE.Mesh(new THREE.IcosahedronGeometry(rr(.035, .1), 0), std(pick(['#5b735c', '#6c8066', '#4e6655']), { roughness: 1 }));
     m.position.set(rr(x0 - wallW / 2 + .25, x0 + wallW / 2 - .25), rr(.05, .36), -3.985); m.scale.y = rr(.4, 1.25); m.castShadow = true; world.add(m);
+  }
+  // stone end piers give the shortened wall a proper finish at both ends
+  for (const ex of [x0 - wallW / 2, x0 + wallW / 2]) {
+    box(world, .32, 2.14, .42, MAT.stoneLight, ex, 1.11, -4.095);
+    box(world, .43, .19, .5, MAT.stoneDark, ex, .095, -4.09);
+    box(world, .4, .1, .48, MAT.stoneLight, ex, 2.21, -4.09);
+    box(world, .46, .15, .51, MAT.roofTrim, ex, 2.32, -4.09);
+    box(world, .34, .065, .38, MAT.stoneLight, ex, 2.43, -4.09);
   }
 }
 function makeLatticeWindow(w, h, cols = 4, rows = 4) {
@@ -971,6 +980,100 @@ function makeStudySignTexture(text = '藏 书 阁') {
   });
 }
 
+function makeInteriorFloorTexture() {
+  return makeTexture(768, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#493226'; ctx.fillRect(0, 0, w, h);
+    const rows = 8, rh = h / rows, tones = ['#5d4230', '#684a35', '#503829', '#61442f', '#573d2d'];
+    for (let r = 0; r < rows; r++) {
+      const y = r * rh;
+      ctx.fillStyle = tones[r % tones.length]; ctx.fillRect(0, y, w, rh - 2);
+      // staggered end joints on long, narrow floorboards
+      const joints = [(r % 2) * w * .31, (r % 2) * w * .31 + w * .48, (r % 2) * w * .31 + w * .84];
+      for (const jx of joints) {
+        ctx.fillStyle = 'rgba(23,14,11,.55)'; ctx.fillRect(jx, y + 1, 2.2, rh - 3);
+        ctx.fillStyle = 'rgba(242,206,150,.09)'; ctx.fillRect(jx + 3, y + 2, 1, rh - 5);
+      }
+      for (let k = 0; k < 15; k++) {
+        const gy = y + 5 + rnd() * (rh - 11), gx = rnd() * w, gl = 35 + rnd() * 170;
+        ctx.strokeStyle = rnd() > .44 ? 'rgba(32,19,14,.20)' : 'rgba(221,184,129,.11)';
+        ctx.lineWidth = .6 + rnd() * 1.15;
+        ctx.beginPath(); ctx.moveTo(gx, gy);
+        ctx.bezierCurveTo(gx + gl * .33, gy + rr(-3, 3), gx + gl * .66, gy + rr(-4, 4), gx + gl, gy + rr(-3, 3)); ctx.stroke();
+      }
+      for (let k = 0; k < 5; k++) {
+        ctx.fillStyle = 'rgba(25,15,12,.16)';
+        ctx.beginPath(); ctx.ellipse(rnd() * w, y + rr(7, rh - 6), rr(2, 7), rr(.5, 1.5), rnd() * 3, 0, TAU); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(16,10,8,.47)'; ctx.fillRect(0, y + rh - 2, w, 2);
+      ctx.fillStyle = 'rgba(244,206,150,.075)'; ctx.fillRect(0, y + 1, w, 1);
+    }
+    for (let i = 0; i < 140; i++) {
+      ctx.fillStyle = rnd() > .5 ? 'rgba(226,188,131,.045)' : 'rgba(14,9,7,.06)';
+      ctx.fillRect(rnd() * w, rnd() * h, rr(1, 8), rr(1, 5));
+    }
+  });
+}
+
+function makeStudyBookcase() {
+  const g = new THREE.Group(); g.name = 'study-books';
+  const seedBefore = _seed;
+  const cx = -.55, width = 1.94, bottom = .595, top = 2.33, zc = -.82, depth = .2;
+  const wood = MAT.woodDark, trim = MAT.woodWarm;
+  const backMat = std('#281e19', { roughness: .96 });
+  const edge = std('#4e382b', { roughness: .79 });
+  // recessed back board and deep side stiles
+  box(g, width - .04, top - bottom - .07, .025, backMat, cx, (top + bottom) / 2, zc - depth / 2 + .025, { cast: false });
+  for (const sx of [cx - width / 2 + .041, cx + width / 2 - .041]) box(g, .082, top - bottom, depth, wood, sx, (top + bottom) / 2, zc);
+  box(g, width + .07, .085, .25, wood, cx, bottom + .042, zc);
+  box(g, width + .035, .045, .215, wood, cx, top - .015, zc);
+  box(g, width + .105, .062, .275, trim, cx, top + .038, zc);
+  box(g, width + .135, .03, .29, wood, cx, top + .083, zc);
+  // four rows of shelf boards, five bays, every board has real depth so it catches light
+  const floorYs = [.675, 1.075, 1.47, 1.865];
+  for (const fy of floorYs) box(g, width - .105, .04, .18, edge, cx, fy - .02, zc);
+  box(g, width - .105, .052, .18, edge, cx, 2.277, zc);
+  const innerL = cx - width / 2 + .085, innerR = cx + width / 2 - .085, bayW = (innerR - innerL) / 5;
+  for (let k = 1; k < 5; k++) box(g, .047, top - bottom - .16, .178, wood, innerL + bayW * k, (top + bottom) / 2, zc);
+
+  // books: actual little volumes with covers, not a painted-on shelf
+  const palette = ['#694c3f', '#806049', '#536257', '#455a63', '#88785e', '#574238', '#6c5b49', '#3e4e52', '#5f5546', '#7f554a'];
+  const items = [], labelItems = [];
+  for (let row = 0; row < 4; row++) {
+    for (let bay = 0; bay < 5; bay++) {
+      const bl = innerL + bay * bayW + .018, br = innerL + (bay + 1) * bayW - .018;
+      let x = bl;
+      let guard = 0;
+      while (x < br - .035 && guard++ < 14) {
+        if (rnd() < .11) { x += rr(.022, .055); continue; }
+        const bw = rr(.033, .069), bh = rr(.215, .322), bd = rr(.11, .155);
+        const px = x + bw / 2, py = floorYs[row] + bh / 2 + .002, pz = zc + rr(-.008, .012);
+        items.push({ px, py, pz, bw, bh, bd, color: pick(palette), tilt: rr(-.012, .012) });
+        if (bw > .044 && rnd() < .62) {
+          labelItems.push({ px, py: floorYs[row] + bh * .69, pz: pz + bd / 2 + .003, lw: Math.min(.03, bw * .42), lh: bh * .22, tilt: rr(-.012, .012) });
+        }
+        x += bw + rr(.002, .007);
+      }
+    }
+  }
+  const bookMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .8, metalness: 0 }), items.length);
+  bookMesh.name = 'study-books-volumes'; bookMesh.castShadow = true; bookMesh.receiveShadow = true;
+  const labelMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#d7c7a4', roughness: .86 }), labelItems.length);
+  labelMesh.name = 'study-books-labels';
+  const o = new THREE.Object3D(), c = new THREE.Color();
+  items.forEach((b, i) => {
+    o.position.set(b.px, b.py, b.pz); o.rotation.set(0, 0, b.tilt); o.scale.set(b.bw, b.bh, b.bd); o.updateMatrix();
+    bookMesh.setMatrixAt(i, o.matrix); bookMesh.setColorAt(i, c.set(b.color));
+  });
+  labelItems.forEach((b, i) => {
+    o.position.set(b.px, b.py, b.pz); o.rotation.set(0, 0, b.tilt); o.scale.set(b.lw, b.lh, .006); o.updateMatrix();
+    labelMesh.setMatrixAt(i, o.matrix);
+  });
+  if (bookMesh.instanceColor) bookMesh.instanceColor.needsUpdate = true;
+  g.add(bookMesh, labelMesh);
+  _seed = seedBefore;
+  return g;
+}
+
 function buildStudy() {
   const g = new THREE.Group(); g.position.set(2.32, 0, -2.57); world.add(g);
   const W = 3.28, D = 1.98, floorY = .31, topY = 2.57;
@@ -978,6 +1081,15 @@ function buildStudy() {
   // stone plinth and interior floor
   box(g, 3.68, .2, 2.35, MAT.stone, 0, .1, 0);
   box(g, 3.38, .085, 2.06, MAT.woodDark, 0, .267, 0);
+  // tongue-and-groove floorboards over the dark subfloor
+  const floorTex = makeInteriorFloorTexture();
+  floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(1.25, 1.05); floorTex.needsUpdate = true;
+  const floorMat = new THREE.MeshStandardMaterial({ map: floorTex, roughness: .73, metalness: .015 });
+  const floorTop = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 1.86), floorMat);
+  floorTop.rotation.x = -Math.PI / 2; floorTop.position.set(0, .3135, .025); floorTop.receiveShadow = true; g.add(floorTop);
+  box(g, 3.1, .012, .035, MAT.woodWarm, 0, .322, .944, { cast: false });
+  box(g, .035, .012, 1.88, MAT.woodWarm, -1.548, .322, .025, { cast: false });
+  box(g, .035, .012, 1.88, MAT.woodWarm, 1.548, .322, .025, { cast: false });
   // front stone steps
   box(g, 1.46, .14, .43, MAT.stoneLight, .05, .18, 1.22);
   box(g, 1.7, .105, .48, MAT.stone, .05, .11, 1.6);
@@ -1010,11 +1122,21 @@ function buildStudy() {
   box(g, .15, .16, D + .04, MAT.woodDark, -1.61, 2.55, 0);
   for (const x of colXs) box(g, .15, .13, .22, MAT.woodDark, x, 2.49, 1.035);
 
-  // bookshelves inside, reading on the back wall
-  const booksTex = makeBookshelfTexture();
-  const books = new THREE.Mesh(new THREE.PlaneGeometry(1.88, 1.63), new THREE.MeshBasicMaterial({ map: booksTex }));
-  books.position.set(-.55, 1.45, -.905); books.name = 'study-books'; g.add(books);
-  for (const m of [box(g, 1.99, .075, .09, MAT.woodDark, -.55, 2.3, -.88), box(g, 1.99, .075, .09, MAT.woodDark, -.55, .61, -.88), box(g, .075, 1.76, .09, MAT.woodDark, -1.52, 1.46, -.88), box(g, .075, 1.76, .09, MAT.woodDark, .42, 1.46, -.88)]) m.name = 'study-shelf';
+  // low wainscot panels, chair rail and ceiling beams: the walls now have joinery instead of being bare slabs
+  const panelMat = std('#76523a', { roughness: .82, map: TEX.wood });
+  for (const side of [-1, 1]) {
+    box(g, .026, .48, 1.66, panelMat, side * 1.552, .551, 0, { cast: false });
+    box(g, .036, .06, 1.78, MAT.woodDark, side * 1.546, .813, 0, { cast: false });
+    for (const zz of [-.58, -.2, .2, .58]) box(g, .032, .4, .028, MAT.woodDark, side * 1.543, .553, zz, { cast: false });
+  }
+  box(g, 3.04, .48, .026, panelMat, 0, .551, -.917, { cast: false });
+  box(g, 3.06, .056, .037, MAT.woodDark, 0, .812, -.903, { cast: false });
+  for (const xx of [-1.23, -.55, .12, .78, 1.34]) box(g, .03, .39, .028, MAT.woodDark, xx, .546, -.897, { cast: false });
+  for (const zz of [-.43, .34]) box(g, 3.2, .11, .14, MAT.woodDark, 0, 2.435, zz);
+  for (const xx of [-.82, .78]) box(g, .09, .075, 1.84, MAT.woodDark, xx, 2.485, 0);
+
+  // bookshelves inside: a deep, open cabinet of real book blocks (no painted-on shelf)
+  g.add(makeStudyBookcase());
 
   // hanging scroll with “泣怜”
   const scrollTex = makeScrollTexture();
@@ -1028,6 +1150,15 @@ function buildStudy() {
   box(desk, 1.14, .065, .52, MAT.woodDark, 0, .79, 0);
   for (const x of [-.46, .46]) for (const z of [-.16, .16]) box(desk, .055, .45, .055, MAT.woodDark, x, .55, z);
   box(desk, 1.0, .04, .4, MAT.wood, 0, .525, 0);
+  // carved aprons and two drawers turn the table into a real writing desk
+  box(desk, 1.01, .058, .032, MAT.wood, 0, .728, .221);
+  box(desk, 1.01, .058, .032, MAT.wood, 0, .728, -.221);
+  for (const dx of [-.22, .21]) {
+    box(desk, .27, .054, .024, MAT.woodWarm, dx, .726, .244);
+    cylinder(desk, .019, .024, .016, MAT.brass, dx, .726, .263, { rx: Math.PI / 2, seg: 12 });
+    box(desk, .2, .012, .009, std('#31221b', { roughness: .8 }), dx, .751, .258);
+  }
+  box(desk, 1.165, .02, .535, MAT.woodWarm, 0, .765, 0);
   const paper = std('#e9dfc7', { roughness: .95 });
   box(desk, .34, .025, .43, paper, -.17, .84, .03, { rz: -.035, ry: .07 });
   box(desk, .34, .025, .43, paper, .17, .84, .03, { rz: .035, ry: -.07 });
@@ -1035,6 +1166,10 @@ function buildStudy() {
   cylinder(desk, .073, .08, .032, std('#303c3d', { roughness: .45 }), .36, .845, .13, { seg: 18 });
   cylinder(desk, .03, .018, .16, std('#7b9a8c', { roughness: .45, metalness: .04 }), -.42, .87, .14, { seg: 12 });
   cylinder(desk, .02, .014, .15, MAT.woodDark, -.35, .865, .12, { rx: 1.2, rz: .3, seg: 8 });
+  box(desk, .35, .023, .025, std('#6a786b', { roughness: .55, metalness: .1 }), -.2, .86, .225, { ry: .075 });
+  cylinder(desk, .028, .033, .072, std('#9b594a', { roughness: .68 }), .46, .86, -.095, { seg: 12 });
+  box(desk, .066, .016, .066, std('#bb876e', { roughness: .86 }), .46, .899, -.095, { ry: .22 });
+  box(desk, .038, .015, .105, std('#262627', { roughness: .42 }), .3, .854, .075, { ry: .28 });
   // small celadon vase with a bare branch at the far right of the sill
   cylinder(g, .08, .125, .22, std('#86a59a', { roughness: .35, metalness: .03 }), 1.36, .49, .72, { seg: 14 });
   strut(g, V3(1.36, .6, .72), V3(1.45, 1.15, .79), .009, MAT.woodDark, 5);
@@ -1840,8 +1975,8 @@ function buildUniqueInteriors() {
     for (const nm of ['study-books', 'study-shelf', 'study-scroll', 'study-desk']) westWing.traverse(o => { if (o.name === nm) o.visible = false; });
     const lac = new THREE.MeshStandardMaterial({ color: '#1d1815', roughness: .36, metalness: .04 });
     const wd = std('#34271f', { roughness: .82 });
-    const ink = new THREE.Mesh(new THREE.PlaneGeometry(.66, 1.12), new THREE.MeshBasicMaterial({ map: makeInkWashTexture() })); ink.position.set(-.56, 1.48, -.925); westWing.add(ink);
-    for (const yy of [.925, 2.045]) cylinder(westWing, .025, .025, .76, wd, -.56, yy, -.91, { rz: Math.PI / 2, seg: 7 });
+    const ink = new THREE.Mesh(new THREE.PlaneGeometry(.66, 1.12), new THREE.MeshBasicMaterial({ map: makeInkWashTexture() })); ink.position.set(.03, 1.48, -.925); westWing.add(ink);
+    for (const yy of [.925, 2.045]) cylinder(westWing, .025, .025, .76, wd, .03, yy, -.91, { rz: Math.PI / 2, seg: 7 });
     box(westWing, 1.64, .07, .46, wd, .03, .68, -.22);
     for (const x of [-.69, .71]) for (const z of [-.40, -.05]) box(westWing, .07, .36, .08, wd, x, .5, z);
     const qin = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 10), lac); qin.scale.set(.74, .05, .152); qin.position.set(.03, .745, -.22); westWing.add(qin);
@@ -2418,9 +2553,10 @@ function interiorPreset(group, targetLocal, cameraLocal) {
 const STAY_PRESETS = {
   garden: { theta: INITIAL_VIEW.theta, phi: INITIAL_VIEW.phi, radius: 0, focus: [DEFAULT_FOCUS.x, DEFAULT_FOCUS.y, DEFAULT_FOCUS.z], fov: 30 },
   pavilion: { theta: .50, phi: 1.40, radius: 2.02, focus: [-1.88, 1.04, -.54], fov: 47 },
-  study: { ...interiorPreset(studyGroup, [.1, 1.03, .1], [.5, 1.53, .82]), fov: 56 },
-  hall: { ...interiorPreset(rearHall, [.1, 1.04, .04], [.42, 1.46, .78]), fov: 58 },
-  wing: { ...interiorPreset(westWing, [.02, .93, -.22], [.38, 1.44, .90]), fov: 58 },
+  // view from each threshold, so the whole room, floor and furniture read in one frame
+  study: { ...interiorPreset(studyGroup, [.02, 1.18, -.03], [.16, 1.64, 1.48]), fov: 62 },
+  hall: { ...interiorPreset(rearHall, [.02, 1.2, -.06], [.16, 1.7, 1.55]), fov: 58 },
+  wing: { ...interiorPreset(westWing, [0, 1.04, -.15], [.16, 1.62, 1.45]), fov: 58 },
 };
 function updateViewSwitch() {
   document.querySelectorAll('[data-view]').forEach(b => {

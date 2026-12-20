@@ -77,9 +77,8 @@ svg { display: block; }
   transition: opacity .45s ease;
 }
 body.is-inside .hero-scrim { opacity: 0; }
-body.is-inside .hero { top: 104px; transform: none; }
-body.is-inside .hero > :not(.time-panel) { display: none; }
-body.is-inside .hero .time-panel { margin-top: 0; }
+body.is-inside .hero { display: none; }
+body.is-inside .hints { opacity: 0; visibility: hidden; pointer-events: none; }
 body.is-inside {
   --ink: #203937; --ink-soft: rgba(32, 57, 55, .72); --muted: rgba(32, 57, 55, .5);
   --hair: rgba(32, 57, 55, .18); --accent: #a46356; --accent-soft: rgba(166, 99, 86, .13);
