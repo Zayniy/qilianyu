@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#c5d7d1">
-  <title>鐑熼洦闈掕幉 路 鍥涙椂淇?/title>
+  <title>烟雨青莲 · 四时信</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8eee8'/%3E%3Cpath d='M32 51V26M32 35c-10-1-16-6-19-14 10 0 17 4 19 14Zm0-8c2-9 8-15 18-17-1 10-7 16-18 17Z' fill='none' stroke='%2348675c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css?v=20261220b">
   <script type="importmap">
@@ -16,16 +16,16 @@
     <div class="mist-veil mist-a" aria-hidden="true"></div>
     <div class="mist-veil mist-b" aria-hidden="true"></div>
 
-    <section id="sceneWrap" class="scene-wrap" aria-label="鐑熼洦闈掕幉鍥紝鍙嫋鍔ㄦ棆杞殑涓夌淮鍦烘櫙">
+    <section id="sceneWrap" class="scene-wrap" aria-label="烟雨青莲园，可拖动旋转的三维场景">
       <div id="celestial" class="celestial" aria-hidden="true"></div>
       <div id="stars" class="stars" aria-hidden="true"></div>
-      <canvas id="sceneCanvas" aria-label="姹熷崡鍥灄涓夌淮寰缉鏅"></canvas>
+      <canvas id="sceneCanvas" aria-label="江南园林三维微缩景观"></canvas>
       <div class="scene-vignette" aria-hidden="true"></div>
     </section>
     <div class="hero-scrim" aria-hidden="true"></div>
 
     <header class="topbar">
-      <a class="brand" href="#" aria-label="娉ｆ€?路 鐑熼洦鍥眳">
+      <a class="brand" href="#" aria-label="泣怜 · 烟雨园居">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 27V13"/>
@@ -36,178 +36,182 @@
             <path d="M8.6 27.1c4.6 1.9 10.3 1.7 15.1-.1"/>
           </g>
         </svg>
-        <span class="brand-cn">娉ｆ€?/span>
-        <span class="brand-en">QILIAN&nbsp;&nbsp;路&nbsp;&nbsp;鍥涙椂淇?/span>
+        <span class="brand-cn">泣怜</span>
+        <span class="brand-en">QILIAN&nbsp;&nbsp;·&nbsp;&nbsp;四时信</span>
       </a>
       <div class="top-actions">
-        <button id="shelfBtn" class="text-btn shelf-btn" type="button" title="鎵撳紑瑁呬俊鐨勫專瀛?>
+        <button id="shelfBtn" class="text-btn shelf-btn" type="button" title="打开装信的匣子">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.2" width="18" height="13.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m3.5 6.4 8.5 6.7 8.5-6.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="18.9" cy="6.1" r="2.4" fill="var(--accent)"/></svg>
-          <span>淇″專</span><em id="shelfCount">0/4</em>
+          <span>信匣</span><em id="shelfCount">0/4</em>
         </button>
-        <button id="nightBtn" class="text-btn night-btn" type="button" aria-pressed="false" title="鍒囨崲鐧芥樇涓庡鑹?>
+        <button id="nightBtn" class="text-btn night-btn" type="button" aria-pressed="false" title="切换白昼与夜色">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path class="night-moon" d="M19.7 14.8A7.7 7.7 0 0 1 9.2 4.3a7.9 7.9 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
             <g class="night-sun" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><circle cx="12" cy="12" r="3.3"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></g>
           </svg>
-          <span id="nightLabel">鍏ュ</span>
+          <span id="nightLabel">入夜</span>
         </button>
-        <button id="soundBtn" class="text-btn" type="button" aria-pressed="false" title="寮€鍚垨鍏抽棴闆ㄥ０">
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="false" title="开启或关闭雨声">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2l4.2 3.6V5.9L7.2 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path class="sound-wave" d="M14.6 9c1.1 1.7 1.1 4.3 0 6M17.2 6.8c2.4 2.8 2.4 7.6 0 10.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path class="sound-mute" d="m15 9.5 4.5 5m0-5-4.5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-          <span id="soundLabel">鍚洦</span>
+          <span id="soundLabel">听雨</span>
         </button>
-        <button id="pureBtn" class="text-btn pure-btn" type="button" aria-pressed="false" title="闅愯棌鐣岄潰锛屽彧鐪嬪満鏅?>
+        <button id="pureBtn" class="text-btn pure-btn" type="button" aria-pressed="false" title="隐藏界面，只看场景">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>铏氶潤</span>
+          <span>虚静</span>
         </button>
       </div>
     </header>
 
     <main class="hero">
-      <p class="kicker"><span class="rule" aria-hidden="true"></span>閿欑埍鎮叉儏浣滃&nbsp;路&nbsp;绁佹€滈洦</p>
-      <h1>鐑熼洦<br><span class="title-second">闈掕幉<span class="seal" aria-hidden="true">娉ｆ€?/span></span></h1>
-      <p class="subtitle">闆ㄨ惤闈掕幉锛屽瓧瀛楁垚鐤?/p>
-      <p class="verse">钀ч洦鐐瑰紕娈嬭幉锛岃厫鍙舵穼鍧犲骞?/p>
+      <p class="kicker"><span class="rule" aria-hidden="true"></span>错爱悲情作家&nbsp;·&nbsp;祁怜雨</p>
+      <h1>烟雨<br><span class="title-second">青莲<span class="seal" aria-hidden="true">泣怜</span></span></h1>
+      <p class="subtitle">雨落青莲，字字成疾</p>
+      <p class="verse">萧雨点弄残莲，腐叶淌坠孤幽</p>
 
-      <section class="time-panel" aria-label="鍥灄鏃跺埢">
+      <section class="time-panel" aria-label="园林时刻">
         <div class="time-head">
-          <span class="time-label">宀佹椂</span>
-          <span id="timeDisplay" class="time-display season-display" aria-live="off">鏄?路 涓€甯樿姳闆?/span>
+          <span class="time-label">岁时</span>
+          <span id="timeDisplay" class="time-display season-display" aria-live="off">春 · 一帘花雨</span>
         </div>
-        <div class="time-tabs season-tabs" role="group" aria-label="閫夋嫨瀛ｈ妭">
+        <div class="time-tabs season-tabs" role="group" aria-label="选择季节">
           <button class="time-btn is-active" data-season="0" type="button" aria-pressed="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V7m0 7c-3.3-.1-5.2-1.6-6.4-4 2.9-.2 5.1.8 6.4 4Zm0-4.7c.4-2.7 2.2-4.3 5.2-4.8-.4 2.8-1.7 4.4-5.2 4.8Zm0 5.8c0-1.8 1-3 2.7-3.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="5.5" r="1.2" fill="currentColor" opacity=".72"/></svg>
-            鏄?          </button>
+            春
+          </button>
           <button class="time-btn" data-season="1" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 4c-3.4-.2-5.6-1.8-6.6-4.7 3.2.1 5.6 1.7 6.6 4.7Zm0 4.5c.3-3.3 2.4-5.3 6-6.2-.3 3.3-2.3 5.4-6 6.2Zm-3.8-2c1.9-2.3 3.4-3.1 5-2.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            澶?          </button>
+            夏
+          </button>
           <button class="time-btn" data-season="2" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15.2c-2.8-.2-5.4-1.5-7.4-3.6m0 0C14.6 10 16.7 8 18 4.4M12 11.6 6.4 4.8m5.6 6.8C8.6 13.8 6.5 16.5 5 20.2m7-8.6c1.8 2.5 4.1 3.9 7.1 4.4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            绉?          </button>
+            秋
+          </button>
           <button class="time-btn" data-season="3" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2v17.6M4.4 7.6l15.2 8.8M19.6 7.6 4.4 16.4M8.2 5.1l3.8 2.2 3.8-2.2M8.2 18.9l3.8-2.2 3.8 2.2M4.5 11.4l.5 3.6 3.1 1.7m11.4-5.3-.5 3.6-3.1 1.7" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            鍐?          </button>
+            冬
+          </button>
         </div>
         <div class="range-wrap">
-          <input id="timeRange" type="range" min="0" max="3" step="0.01" value="0" aria-label="鐢辨槬鍒板啲鐨勫瞾鏃舵粦鏉?>
-          <div class="time-ticks season-ticks" aria-hidden="true"><span>鏄ュ垎</span><span>澶忚嚦</span><span>绉嬪垎</span><span>鍐嚦</span></div>
+          <input id="timeRange" type="range" min="0" max="3" step="0.01" value="0" aria-label="由春到冬的岁时滑杆">
+          <div class="time-ticks season-ticks" aria-hidden="true"><span>春分</span><span>夏至</span><span>秋分</span><span>冬至</span></div>
         </div>
         <button id="letterHint" class="letter-hint" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.6" width="18" height="12.8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="m3.6 6.8 8.4 6.4 8.4-6.4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
-          <span id="letterHintText">浜腑钘忕潃涓€灏佹槬淇?/span><i>鍘绘媶淇?<span aria-hidden="true">鈫?/span></i>
+          <span id="letterHintText">亭中藏着一封春信</span><i>去拆信 <span aria-hidden="true">→</span></i>
         </button>
       </section>
     </main>
 
     <div class="hints" aria-hidden="true">
-      <span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5.5-4.5L18 12l-4.5 4.5M8.5 8.5 5 12l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>鎷栧姩鏃嬭浆</span>
-      <span><svg viewBox="0 0 24 24"><rect x="7.5" y="4.5" width="9" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M12 8v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>婊氳疆缂╂斁</span>
-      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor" opacity=".55"/><circle cx="12" cy="12" r="7.2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>杞荤偣鍥櫙</span>
+      <span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5.5-4.5L18 12l-4.5 4.5M8.5 8.5 5 12l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>拖动旋转</span>
+      <span><svg viewBox="0 0 24 24"><rect x="7.5" y="4.5" width="9" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M12 8v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>滚轮缩放</span>
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor" opacity=".55"/><circle cx="12" cy="12" r="7.2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>轻点园景</span>
     </div>
 
     <div class="view-controls">
       <button id="resetBtn" class="reset-btn" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 9.2A7.2 7.2 0 1 1 5 13.8M5.3 9.2V4.9m0 4.3h4.3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        澶嶄綅瑙嗚
+        复位视角
       </button>
     </div>
 
-    <nav class="view-switch" aria-label="杩涘叆瀹ゅ唴鎴栦涵涓瑙?>
-      <span class="view-switch-label">鍏ュ唴涓€瑙?/span>
-      <button class="view-chip is-active" data-view="garden" type="button" aria-pressed="true" title="鍥炲埌鍥櫙鍏ㄦ櫙">鍥櫙</button>
-      <button class="view-chip" data-view="pavilion" type="button" aria-pressed="false" title="璧拌繘鍏浜湅鐭虫鑼跺叿">浜唴</button>
-      <button class="view-chip" data-view="study" type="button" aria-pressed="false" title="璧板叆钘忎功闃佷功妗堝墠">钘忎功闃?/button>
-      <button class="view-chip" data-view="hall" type="button" aria-pressed="false" title="璧板叆鍚洦鍫傚唴">鍚洦鍫?/button>
-      <button class="view-chip" data-view="wing" type="button" aria-pressed="false" title="璧板叆瑙傛緶杞╁唴">瑙傛緶杞?/button>
+    <nav class="view-switch" aria-label="进入室内或亭中视角">
+      <span class="view-switch-label">入内一观</span>
+      <button class="view-chip is-active" data-view="garden" type="button" aria-pressed="true" title="回到园景全景">园景</button>
+      <button class="view-chip" data-view="pavilion" type="button" aria-pressed="false" title="走进六角亭看石案茶具">亭内</button>
+      <button class="view-chip" data-view="study" type="button" aria-pressed="false" title="走入藏书阁书案前">藏书阁</button>
+      <button class="view-chip" data-view="hall" type="button" aria-pressed="false" title="走入听雨堂内">听雨堂</button>
+      <button class="view-chip" data-view="wing" type="button" aria-pressed="false" title="走入观澜轩内">观澜轩</button>
     </nav>
-    <button id="dictHint" class="dict-hint" type="button" aria-label="缈诲紑鍚洦鍫備功妗堜笂鐨勬棫瀛楀吀">鏃у瓧鍏?路 缈诲紑鐪嬬湅 <span aria-hidden="true">鈫?/span></button>
+    <button id="dictHint" class="dict-hint" type="button" aria-label="翻开听雨堂书案上的旧字典">旧字典 · 翻开看看 <span aria-hidden="true">→</span></button>
 
-    <button id="pureExit" class="pure-exit" type="button">閫€鍑鸿櫄闈?<span>ESC</span></button>
+    <button id="pureExit" class="pure-exit" type="button">退出虚静 <span>ESC</span></button>
 
     <div id="letterOverlay" class="letter-overlay" aria-hidden="true">
       <div class="letter-backdrop" data-letter-close></div>
       <article class="letter-sheet" role="dialog" aria-modal="true" aria-labelledby="letterTitle" tabindex="-1">
-        <button class="sheet-close" type="button" data-letter-close aria-label="鍚堜笂淇?>
+        <button class="sheet-close" type="button" data-letter-close aria-label="合上信">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
         </button>
         <div class="letter-head">
-          <span id="letterSeason" class="letter-season">鏄ヤ俊</span>
-          <span id="letterPlace" class="letter-place">浜腑鐭虫</span>
+          <span id="letterSeason" class="letter-season">春信</span>
+          <span id="letterPlace" class="letter-place">亭中石案</span>
         </div>
-        <h2 id="letterTitle" class="letter-title">涓€灏佸皻鏈惤绗旂殑淇?/h2>
-        <p id="letterMeta" class="letter-meta">闈掕幉鍥?路 鑺变俊</p>
+        <h2 id="letterTitle" class="letter-title">一封尚未落笔的信</h2>
+        <p id="letterMeta" class="letter-meta">青莲园 · 花信</p>
         <div id="letterBody" class="letter-body"></div>
         <div class="letter-foot">
-          <span class="letter-wait" id="letterWait">姝ら〉鐣欑櫧锛岀瓑鍥富钀界瑪</span>
-          <span class="letter-sign" id="letterSign">娉ｆ€?/span>
-          <span class="letter-stamp" aria-hidden="true">娉?br>鎬?/span>
+          <span class="letter-wait" id="letterWait">此页留白，等园主落笔</span>
+          <span class="letter-sign" id="letterSign">泣怜</span>
+          <span class="letter-stamp" aria-hidden="true">泣<br>怜</span>
         </div>
-        <p class="letter-tip">杞荤偣淇″锛屽悎涓婅繖涓€椤?/p>
+        <p class="letter-tip">轻点信外，合上这一页</p>
       </article>
     </div>
 
     <div id="shelfOverlay" class="letter-overlay shelf-overlay" aria-hidden="true">
       <div class="letter-backdrop" data-shelf-close></div>
       <section class="shelf-card" role="dialog" aria-modal="true" aria-labelledby="shelfTitle" tabindex="-1">
-        <button class="sheet-close" type="button" data-shelf-close aria-label="鍚堜笂淇″專">
+        <button class="sheet-close" type="button" data-shelf-close aria-label="合上信匣">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
         </button>
-        <p class="shelf-kicker">QILIAN&nbsp;&nbsp;路&nbsp;&nbsp;鍥涙椂淇?/p>
-        <h2 id="shelfTitle">淇″專</h2>
-        <p class="shelf-sub">鍥涙椂娴佽浆锛屾瘡涓€瀛ｉ兘鏈変竴灏佺暀缁欎綘鐨勪俊銆?/p>
+        <p class="shelf-kicker">QILIAN&nbsp;&nbsp;·&nbsp;&nbsp;四时信</p>
+        <h2 id="shelfTitle">信匣</h2>
+        <p class="shelf-sub">四时流转，每一季都有一封留给你的信。</p>
         <div id="shelfGrid" class="shelf-grid"></div>
-        <p class="shelf-tip">鍥涙椂鍚勬湁涓€灏併€傜偣淇″皝鎷嗕俊锛屼篃鍙互鍥炲洯瀛愰噷鎵锯€斺€斿畠浠兘鏍囧湪瀵瑰簲鐨勬櫙鐗╂梺銆?/p>
+        <p class="shelf-tip">四时各有一封。点信封拆信，也可以回园子里找——它们都标在对应的景物旁。</p>
       </section>
     </div>
 
     <div id="dictOverlay" class="letter-overlay dict-overlay" aria-hidden="true">
       <div class="letter-backdrop" data-dict-close></div>
       <article class="dict-card" role="dialog" aria-modal="true" aria-labelledby="dictEntryWord" tabindex="-1">
-        <button class="dict-close" type="button" data-dict-close aria-label="鍚堜笂鏃у瓧鍏?>
+        <button class="dict-close" type="button" data-dict-close aria-label="合上旧字典">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </button>
         <div class="dict-spread">
-          <section class="dict-page dict-left" aria-label="瀛楀吀宸﹂〉">
-            <div class="dict-running"><span>瀛楀吀 路 鏃ч〉</span><span>涓?涓?鍏?/span></div>
-            <div class="dict-headword"><h2 id="dictEntryWord">骞?/h2><span class="dict-pron">ni谩n</span></div>
-            <p class="dict-pos">鍚?路 浼氭剰銆€浠庣浠庡崈</p>
+          <section class="dict-page dict-left" aria-label="字典左页">
+            <div class="dict-running"><span>字典 · 旧页</span><span>三 七 六</span></div>
+            <div class="dict-headword"><h2 id="dictEntryWord">年</h2><span class="dict-pron">nián</span></div>
+            <p class="dict-pos">名 · 会意　从禾从千</p>
             <ol class="dict-defs">
-              <li><b>鈶?/b> 鍦扮悆缁曞お闃充竴鍛ㄧ殑鏃堕棿銆?/li>
-              <li><b>鈶?/b> 姣忓勾锛涘瞾棣栥€?/li>
-              <li><b>鈶?/b> 骞磋妭锛涙槬鑺傘€?/li>
+              <li><b>①</b> 地球绕太阳一周的时间。</li>
+              <li><b>②</b> 每年；岁首。</li>
+              <li><b>③</b> 年节；春节。</li>
             </ol>
             <dl class="dict-terms">
-              <div><dt>骞磋妭</dt><dd>杩囧勾鐨勬椂鑺傘€?/dd></div>
-              <div><dt>骞寸敾</dt><dd>杩囧勾鏃惰创鍦ㄥ涓婄殑鐢汇€?/dd></div>
-              <div><dt>骞寸硶</dt><dd>鐢ㄩ粡绫宠捀鎴愮殑搴旇妭鐐瑰績銆?/dd></div>
-              <div><dt>瀹堝瞾</dt><dd>闄ゅ涓嶇湢锛屽潗寰呮柊骞淬€?/dd></div>
+              <div><dt>年节</dt><dd>过年的时节。</dd></div>
+              <div><dt>年画</dt><dd>过年时贴在墙上的画。</dd></div>
+              <div><dt>年糕</dt><dd>用黏米蒸成的应节点心。</dd></div>
+              <div><dt>守岁</dt><dd>除夕不眠，坐待新年。</dd></div>
             </dl>
             <div class="dict-page-edge"></div>
-            <div class="dict-pageno">鈥?376 鈥?/div>
+            <div class="dict-pageno">— 376 —</div>
           </section>
-          <section class="dict-page dict-right" aria-label="瀛楀吀鍙抽〉">
-            <div class="dict-running"><span>闄?路 鎵嬭</span><span>宀?鏈?/span></div>
+          <section class="dict-page dict-right" aria-label="字典右页">
+            <div class="dict-running"><span>附 · 手记</span><span>岁 末</span></div>
             <dl class="dict-terms">
-              <div><dt>鍥㈠渾</dt><dd>涓€瀹朵汉鐩歌仛銆?/dd></div>
-              <div><dt>鍘嬪瞾</dt><dd>闄ゅ闀胯緢缁欏瀛愰挶鐗┿€?/dd></div>
-              <div><dt>宀佹毊</dt><dd>涓€骞村皢灏界殑鏃跺€欍€?/dd></div>
+              <div><dt>团圆</dt><dd>一家人相聚。</dd></div>
+              <div><dt>压岁</dt><dd>除夕长辈给孩子钱物。</dd></div>
+              <div><dt>岁暮</dt><dd>一年将尽的时候。</dd></div>
             </dl>
-            <p class="dict-hand">鏄ヨ妭蹇箰锛?br><span>鐖风埛鈥︹€︽垜鎯充綘浜?/span></p>
+            <p class="dict-hand">春节快乐，<br><span>爷爷……我想你了</span></p>
             <span class="dict-tear tear-a" aria-hidden="true"></span>
             <span class="dict-tear tear-b" aria-hidden="true"></span>
             <span class="dict-tear tear-c" aria-hidden="true"></span>
             <span class="dict-wrinkle wr-a" aria-hidden="true"></span>
             <span class="dict-wrinkle wr-b" aria-hidden="true"></span>
             <div class="dict-page-edge"></div>
-            <div class="dict-pageno">鈥?377 鈥?/div>
+            <div class="dict-pageno">— 377 —</div>
           </section>
         </div>
-        <p class="dict-tip">绾歌娉磭寮€浜嗕竴鐐?路 杞荤偣椤靛鍚堜笂</p>
+        <p class="dict-tip">纸被泪洇开了一点 · 轻点页外合上</p>
       </article>
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <div class="paper-grain" aria-hidden="true"></div>
-    <div id="loading" class="loading" aria-live="polite"><span>闆ㄨ惤闈掕幉</span><i></i></div>
+    <div id="loading" class="loading" aria-live="polite"><span>雨落青莲</span><i></i></div>
   </div>
 
   <script src="./letters.js?v=20261220b"></script>
