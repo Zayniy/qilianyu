@@ -436,7 +436,7 @@ const floatingGroundParts = world.children.slice(0, 4); // shadow, grass cap, so
 /* ============================== BACK WALL ================================= */
 const MOON_GATE = { x: -2.94, y: 1.06, r: .76 };
 function buildBackWall() {
-  // The wall stops east of 观澜轩. It used to run straight through the little琴房.
+  // The wall stops short of 观澜轩, in front of its east corner; the old west end ran through the little琴房.
   const wallW = 12.7, wallH = 2.03, x0 = -.65;
   const s = new THREE.Shape();
   s.moveTo(-wallW / 2, 0); s.lineTo(wallW / 2, 0); s.lineTo(wallW / 2, wallH); s.lineTo(-wallW / 2, wallH); s.closePath();
