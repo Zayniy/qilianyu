@@ -6,7 +6,7 @@
 ## 怎么打开
 
 - 当前预览地址：`http://127.0.0.1:8765/`
-- 公网地址：`https://catherine9541.github.io/qilianyu/`（公开仓库 `catherine9541/qilianyu`，Pages 从 `main` 的根目录发布）
+- 公网地址：`https://zayniy.github.io/qilianyu/`（公开仓库 `Zayniy/qilianyu`，Pages 从 `main` 的根目录发布）
 - 以后：双击 `启动预览.cmd`，会自动启动本地静态服务并打开浏览器；关掉那个黑色窗口即可停止。
 - 直接双击 `index.html` 不行：它用的是 ES Module，浏览器不允许从 `file://` 加载。
 - 如果看到的还是上一版：`Ctrl + F5` 强制刷新，再点右下角“复位视角”。
